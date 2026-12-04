@@ -129,6 +129,81 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .float svg{width:32px;height:32px}
 @keyframes bob{50%{transform:translateY(-6px)}}
 @media(max-width:600px){.stats b{font-size:18px}.stats span{font-size:11px}.stats div{padding:10px 4px}.facts b{font-size:24px}.tf{display:none}}
+
+/* brillo: los colores principales resaltan sobre el negro */
+.gold{filter:drop-shadow(0 0 18px rgba(255,196,0,.45))}
+.btn.wa{box-shadow:0 0 0 1px rgba(37,211,102,.6),0 0 26px rgba(37,211,102,.55),0 10px 30px -10px rgba(37,211,102,.9)}
+.btn.wa:hover{box-shadow:0 0 0 1px rgba(37,211,102,.8),0 0 40px rgba(37,211,102,.75)}
+.logo i{box-shadow:0 0 22px rgba(255,196,0,.6)}
+.pill{box-shadow:0 0 16px currentColor;text-shadow:0 0 10px currentColor}
+.p-up,.p-dn,.p-g{box-shadow:0 0 18px -4px currentColor}
+.steps div::before,.flow li::before{text-shadow:0 0 22px rgba(255,196,0,.7)}
+.steps div{box-shadow:0 -10px 24px -18px rgba(255,196,0,.9)}
+.facts b{text-shadow:0 0 20px rgba(255,196,0,.35)}
+.stats b{text-shadow:0 0 14px currentColor}
+.dots i{filter:saturate(1.3)}
+.live b{box-shadow:0 0 10px var(--up)}
+.tape{box-shadow:0 0 40px rgba(255,196,0,.45)}
+.cta{box-shadow:inset 0 0 120px rgba(255,255,255,.35)}
+h2 em{font-style:normal;color:var(--gold2);text-shadow:0 0 24px rgba(255,196,0,.55)}
+.why{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(17em,1fr))}
+.why div{background:linear-gradient(180deg,#15130d,#0e0d0b);border:1px solid var(--line);border-radius:20px;padding:26px;transition:border-color .2s,box-shadow .2s}
+.why div:hover{border-color:var(--gold);box-shadow:0 0 30px -8px rgba(255,196,0,.5)}
+.why .n{font:900 40px "Red Hat Display",sans-serif;color:var(--gold2);text-shadow:0 0 22px rgba(255,196,0,.6);line-height:1}
+.why b{display:block;font:800 21px "Red Hat Display",sans-serif;margin:12px 0 8px}
+.why p{margin:0;color:var(--mute)}
+.cmp{overflow-x:auto;margin-top:40px;border:1px solid var(--line);border-radius:20px}
+.cmp table{width:100%;border-collapse:collapse;min-width:0}
+.cmp th,.cmp td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp tr:last-child td{border-bottom:0}
+.cmp th{font:800 16px "Red Hat Display",sans-serif;background:#121110}
+.cmp th:last-child{color:var(--gold2);text-shadow:0 0 14px rgba(255,196,0,.5)}
+.cmp td:first-child{font-weight:700;width:18%}
+.cmp td:nth-child(2){color:#c98b8f}
+.cmp td:last-child{color:#d9f5e8}
+.cmp td:last-child::before{content:"✓ ";color:var(--up);font-weight:900;text-shadow:0 0 10px var(--up)}
+@media(max-width:700px){.cmp thead{display:none}.cmp tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}.cmp td{border:0;padding:4px 16px;width:auto!important}.cmp td:nth-child(2)::before{content:"Sin reglas: ";font-weight:700}}
+.xp{display:grid;gap:18px}
+.xr{display:grid;gap:22px;align-items:center;background:#0e0d0b;border:1px solid #1f1a10;border-radius:22px;padding:22px}
+@media(min-width:820px){.xr{grid-template-columns:minmax(0,5fr) minmax(0,7fr);padding:28px 32px}.xr:nth-child(even) .art{order:2}}
+.art{background:var(--term);border:1px solid var(--tline);border-radius:16px;aspect-ratio:5/3;display:grid;place-items:center;box-shadow:0 0 40px -18px rgba(255,196,0,.5)}
+.art svg{width:100%;height:100%}
+.xr h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+.xr .tg{display:inline-block;font-size:13px;font-weight:700;color:var(--gold2);margin-bottom:10px;text-shadow:0 0 12px rgba(255,196,0,.5)}
+.xr p{margin:0 0 10px;color:var(--mute)}
+.xr p b{color:var(--ink)}
+.xr .use{border-left:3px solid var(--gold);padding:8px 0 8px 14px;color:#e8dfc4;background:linear-gradient(90deg,rgba(255,196,0,.08),transparent);border-radius:0 10px 10px 0;margin:0;box-shadow:-6px 0 18px -10px rgba(255,196,0,.9)}
+.flow{list-style:none;margin:0;padding:0;counter-reset:f;display:grid;gap:14px}
+.flow li{counter-increment:f;display:grid;grid-template-columns:64px 1fr;gap:16px;background:#0e0d0b;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.flow li::before{content:counter(f);font:900 44px/1 "Red Hat Display",sans-serif;color:var(--gold2)}
+.flow b{display:block;font:800 20px "Red Hat Display",sans-serif;margin-bottom:4px}
+.flow span{color:var(--mute)}
+.flow em{font-style:normal;color:var(--up);font-weight:700}
+.day{background:#0e0d0b;border:1px solid var(--line);border-radius:22px;padding:26px}
+.day .tz{color:var(--mute);margin:0 0 20px}
+.trk{display:grid;grid-template-columns:minmax(0,max-content) 1fr;gap:10px 14px;align-items:center}
+.trk span{font-weight:700;font-size:15px}
+.bar{position:relative;height:30px;background:#16140f;border-radius:8px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;border-radius:6px}
+.hrs{position:relative;height:20px;font:12px "JetBrains Mono",monospace;color:var(--mute)}
+.hrs b{position:absolute;transform:translateX(-50%);font-weight:500}
+.now{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;box-shadow:0 0 10px #fff}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.when{display:grid;gap:16px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(16em,1fr))}
+.when div{border-radius:18px;padding:22px;border:1px solid var(--line);background:#0e0d0b}
+.when h3{font-size:20px;margin-bottom:10px}
+.when ul{margin:0;padding-left:18px;color:var(--mute)}
+.when li{margin:6px 0}
+.ok h3{color:var(--up);text-shadow:0 0 14px rgba(22,199,132,.6)}
+.no h3{color:var(--dn);text-shadow:0 0 14px rgba(255,77,90,.6)}
+.faq{display:grid;gap:12px}
+.faq details{background:#0e0d0b;border:1px solid var(--line);border-radius:16px;padding:0 22px;transition:border-color .2s}
+.faq details[open]{border-color:var(--gold);box-shadow:0 0 26px -10px rgba(255,196,0,.6)}
+.faq summary{cursor:pointer;padding:18px 0;font:800 18px "Red Hat Display",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--gold2);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 18px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -137,7 +212,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <nav class="pad"><div class="wrap">
   <a class="logo" href="#"><i>Au</i>Oro Estocástico</a>
-  <div class="menu"><a class="opt" href="#como">Cómo funciona</a><a class="opt" href="#ves">Qué ves</a><a class="opt" href="#empezar">Empezar</a><a class="btn wa sm wa-link" href="#">WhatsApp</a></div>
+  <div class="menu"><a class="opt" href="#como">Cómo funciona</a><a class="opt" href="#porque">Por qué</a><a class="opt" href="#detalle">Qué ves</a><a class="opt" href="#cuando">Cuándo</a><a class="opt" href="#faq">Preguntas</a><a class="btn wa sm wa-link" href="#">WhatsApp</a></div>
 </div></nav>
 
 <header class="hero pad band" style="padding-bottom:clamp(40px,5vw,72px)"><div class="wrap hgrid">
@@ -179,11 +254,87 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </div></section>
 
+
+<section class="band pad" id="porque"><div class="wrap">
+  <div class="sec-h"><h2>¿Por qué usar <em>Oro Estocástico</em>?</h2><p>El oro se mueve rápido y castiga las dudas. Este indicador te da un plan completo antes de cada operación, para que decidas con reglas y no con nervios.</p></div>
+  <div class="why">
+    <div><span class="n">01</span><b>Dejas de adivinar</b><p>La señal aparece solo cuando se cumplen las dos condiciones: tendencia a favor y Estocástico saliendo de su zona. Si no se cumplen, no hay operación.</p></div>
+    <div><span class="n">02</span><b>Sabes la salida antes de entrar</b><p>Cada señal trae su stop y su objetivo calculados con la volatilidad del momento (ATR). Conoces tu riesgo antes de tocar el botón.</p></div>
+    <div><span class="n">03</span><b>No te quedas atrapado</b><p>Si el precio no llega ni al stop ni al objetivo en 1 h 30, el indicador te avisa para cerrar. Se acabaron las operaciones abiertas «a ver si vuelve».</p></div>
+    <div><span class="n">04</span><b>Ves la tendencia en seis gráficos a la vez</b><p>Los puntos de 5m a diario te muestran de un vistazo si el mercado entero empuja hacia el mismo lado que tu señal.</p></div>
+    <div><span class="n">05</span><b>Tus números, siempre a la vista</b><p>La tabla lleva tus operaciones, TP, SL, parciales y winrate de hoy, de la semana y del mes. Sabes de verdad cómo te va, sin hojas de cálculo.</p></div>
+    <div><span class="n">06</span><b>No tienes que mirar la pantalla todo el día</b><p>Las alertas te avisan en el celular cuando hay entrada, cuando toca cerrar por tiempo y cuando cambia la tendencia.</p></div>
+  </div>
+  <div class="cmp"><table>
+    <thead><tr><th></th><th>Operar sin reglas</th><th>Con Oro Estocástico</th></tr></thead>
+    <tbody>
+      <tr><td>Entrada</td><td>Por intuición o por lo que dice un grupo</td><td>Solo cuando tendencia y Estocástico coinciden</td></tr>
+      <tr><td>Stop</td><td>Se mueve o no se pone</td><td>Calculado con el ATR en cada señal</td></tr>
+      <tr><td>Objetivo</td><td>Se cierra demasiado pronto por miedo</td><td>Fijo a 1.5 veces el riesgo</td></tr>
+      <tr><td>Tiempo</td><td>Operaciones abiertas durante horas</td><td>Cierre a las 18 velas (1 h 30)</td></tr>
+      <tr><td>Tendencia</td><td>Se mira un solo gráfico</td><td>Seis temporalidades en una fila de puntos</td></tr>
+      <tr><td>Resultados</td><td>«Creo que voy bien»</td><td>Winrate de hoy, semana y mes en pantalla</td></tr>
+    </tbody></table></div>
+</div></section>
 <section class="band pad dark" id="ves"><div class="wrap">
   <div class="sec-h"><h2>Todo lo que ves en tu gráfico</h2><p>Cada elemento se enciende o se apaga desde los ajustes. Tú decides qué tan limpio lo quieres.</p></div>
   <div class="feat" id="feat"></div>
 </div></section>
 
+
+
+
+<section class="band pad" id="detalle"><div class="wrap">
+  <div class="sec-h"><h2>Cada pieza, <em>explicada</em></h2><p>Qué es, cómo se calcula y para qué te sirve en el momento de operar.</p></div>
+  <div class="xp" id="xp"></div>
+</div></section>
+
+<section class="band pad dark" id="operar"><div class="wrap">
+  <div class="sec-h"><h2>Cómo operar una señal, <em>paso a paso</em></h2><p>Así se ve una operación completa con el indicador, desde que aparece la etiqueta hasta que la apuntas en la tabla.</p></div>
+  <ol class="flow">
+    <li><div><b>Espera la etiqueta COMPRA o VENTA</b><span>Aparece al cierre de una vela de 5 minutos. Si tienes las alertas activadas, te llega al celular. No entres antes de que la vela cierre: la señal se confirma al cierre.</span></div></li>
+    <li><div><b>Mira los puntos de tendencia</b><span>Si la mayoría de los seis puntos tiene el color de tu señal (verdes para comprar, rojos para vender), el mercado empuja a tu favor. Si están mezclados, puedes reducir el tamaño o dejarla pasar.</span></div></li>
+    <li><div><b>Coloca la orden con su SL y su TP</b><span>La etiqueta trae los dos precios. En tu bróker pon la orden con el mismo <em>stop</em> y el mismo <em>objetivo</em>, y el tamaño que tu cuenta aguante: empieza siempre con el lote mínimo.</span></div></li>
+    <li><div><b>Déjala trabajar</b><span>No muevas el stop. La tabla te muestra «Comprado» o «Vendido» y cuántos minutos le quedan. El indicador marca el cierre en TP, en SL o por tiempo.</span></div></li>
+    <li><div><b>Cierra a 1 h 30 si no tocó nada</b><span>Si pasan 18 velas sin tocar stop ni objetivo, llega la alerta de cierre. Esa operación cuenta como «parcial».</span></div></li>
+    <li><div><b>Revisa tus números</b><span>Al final del día mira la tabla: operaciones, TP, SL, parciales y winrate. Con semanas de datos sabrás si la estrategia encaja contigo.</span></div></li>
+  </ol>
+</div></section>
+
+<section class="band pad" id="cuando"><div class="wrap">
+  <div class="sec-h"><h2>¿Cuándo <em>usarlo</em>?</h2><p>El oro no se mueve igual todo el día. Las señales funcionan mejor cuando hay volumen y el precio tiene dirección.</p></div>
+  <div class="day">
+    <p class="tz" id="tz">Horario mostrado en tu hora local.</p>
+    <div class="trk" id="trk"></div>
+    <div class="legend"><span><i style="background:#16c784;box-shadow:0 0 8px #16c784"></i>Mejor momento</span><span><i style="background:#f5b800;box-shadow:0 0 8px #f5b800"></i>Sesión activa</span><span><i style="background:#3a3a44"></i>Sesión lenta</span><span><i style="background:#fff"></i>Ahora</span></div>
+  </div>
+  <div class="when">
+    <div class="ok"><h3>Úsalo</h3><ul><li>De lunes a jueves, en las sesiones de Londres y Nueva York.</li><li>Sobre todo cuando Londres y Nueva York están abiertas a la vez.</li><li>Cuando los puntos de tendencia coinciden con la señal.</li><li>En demo o cuenta cent mientras aprendes la estrategia.</li></ul></div>
+    <div class="no"><h3>Evítalo</h3><ul><li>15 minutos antes y después de noticias fuertes: NFP (primer viernes del mes), IPC y FOMC.</li><li>En la apertura del domingo: los spreads son altos.</li><li>El viernes por la tarde, cuando el mercado se apaga.</li><li>En la sesión asiática tranquila, cuando el precio va de lado.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band pad dark" id="quien"><div class="wrap">
+  <div class="sec-h"><h2>¿Es para <em>ti</em>?</h2><p>Preferimos que lo uses quien de verdad le va a sacar provecho.</p></div>
+  <div class="when">
+    <div class="ok"><h3>Sí, si…</h3><ul><li>Operas oro (XAUUSD) o quieres empezar con él.</li><li>Quieres reglas claras en lugar de entrar por intuición.</li><li>Te cuesta poner stop o cierras las ganancias demasiado pronto.</li><li>Quieres medir tus resultados día a día.</li></ul></div>
+    <div class="no"><h3>No, si…</h3><ul><li>Buscas un bot que opere solo en tu cuenta: este indicador avisa, tú decides.</li><li>Esperas ganancias garantizadas: eso no existe.</li><li>No vas a respetar el stop ni el tamaño de la posición.</li><li>Operas otros mercados o temporalidades muy distintas a 5 min.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band pad" id="faq"><div class="wrap">
+  <div class="sec-h"><h2>Preguntas <em>frecuentes</em></h2><p>Si tu duda no está aquí, escríbenos por WhatsApp.</p></div>
+  <div class="faq">
+    <details><summary>¿El indicador opera solo en mi cuenta?</summary><p>No. Muestra las señales, el stop, el objetivo y las alertas en TradingView. Las órdenes las colocas tú en tu bróker, con el tamaño que decidas.</p></details>
+    <details><summary>¿Necesito un plan de pago de TradingView?</summary><p>El indicador funciona con cuenta gratuita. El número de alertas que puedes tener activas depende de tu plan de TradingView.</p></details>
+    <details><summary>¿Funciona en el celular?</summary><p>Sí, se ve en la app de TradingView y las alertas llegan como notificación al celular.</p></details>
+    <details><summary>¿Con qué bróker funciona?</summary><p>Con cualquiera que tenga XAUUSD. Úsalo en el gráfico del oro de tu bróker, porque el precio del CFD puede variar un poco entre brókers.</p></details>
+    <details><summary>¿Puedo usarlo en otras temporalidades?</summary><p>Está diseñado y probado para velas de 5 minutos. La tabla te avisa si lo pones en otra temporalidad.</p></details>
+    <details><summary>¿Cuánto dinero necesito?</summary><p>Empieza en demo o en una cuenta cent con el lote mínimo. El stop cambia con la volatilidad, así que calcula siempre cuánto pierdes si toca el stop antes de entrar.</p></details>
+    <details><summary>¿Garantiza ganancias?</summary><p>No. Ningún indicador lo hace. En nuestras pruebas históricas la estrategia quedó cerca del punto de equilibrio. Te da reglas y disciplina; el resultado depende del mercado y de cómo gestiones tu riesgo.</p></details>
+    <details><summary>¿Cómo recibo el acceso?</summary><p>Nos escribes por WhatsApp con tu usuario de TradingView, te damos acceso y lo encuentras en Indicadores → «Solo por invitación».</p></details>
+  </div>
+</div></section>
 <section class="band pad" id="empezar"><div class="wrap">
   <div class="sec-h"><h2>Empieza en 4 pasos</h2><p>Sin instalar nada raro: el indicador se activa en tu propia cuenta de TradingView.</p></div>
   <div class="steps">
@@ -281,20 +432,55 @@ function draw(snap){const RA=64,TOP=16,BOT=22,cw=W-RA,bw=W<520?7:9,N=Math.floor(
   ctx.fillStyle='rgba(255,77,90,.16)';ctx.fillRect(x1,Math.min(y(t.ep),y(t.sl)),x2-x1,Math.abs(y(t.sl)-y(t.ep)));
   ctx.strokeStyle='rgba(255,255,255,.35)';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x1,y(t.ep));ctx.lineTo(x2,y(t.ep));ctx.stroke();ctx.setLineDash([])});
  const line=(k,col,w)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();V.forEach((c,j)=>{if(c[k]==null)return;const X=x(i0+j),Y=y(c[k]);j?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();ctx.lineWidth=1};
- line('es','rgba(255,255,255,.55)',2);line('ef','#f5b800',1.6);
+ line('es','rgba(255,255,255,.55)',2);ctx.shadowColor='#f5b800';ctx.shadowBlur=10;line('ef','#f5b800',1.6);ctx.shadowBlur=0;
  V.forEach((c,j)=>{const X=x(i0+j),up=c.c>=c.o,col=up?'#16c784':'#ff4d5a';ctx.strokeStyle=col;ctx.fillStyle=col;
   ctx.beginPath();ctx.moveTo(Math.round(X)+.5,y(c.h));ctx.lineTo(Math.round(X)+.5,y(c.l));ctx.stroke();
   const t=Math.min(y(c.o),y(c.c));ctx.fillRect(X-bw*.34,t,bw*.68,Math.max(1.5,Math.abs(y(c.o)-y(c.c))))});
  ctx.font='700 11px "Red Hat Text",sans-serif';
  T.forEach(t=>{if(t.e<i0)return;const X=x(t.e),L=t.d>0,col=L?'#16c784':'#ff4d5a',txt=(L?'COMPRA ':'VENTA ')+t.ep.toFixed(2),w=ctx.measureText(txt).width+14;
   const c=C[t.e],Y=L?y(c.l)+26:y(c.h)-26;ctx.fillStyle='#fff';ctx.beginPath();L?(ctx.moveTo(X,y(c.l)+5),ctx.lineTo(X-5,y(c.l)+13),ctx.lineTo(X+5,y(c.l)+13)):(ctx.moveTo(X,y(c.h)-5),ctx.lineTo(X-5,y(c.h)-13),ctx.lineTo(X+5,y(c.h)-13));ctx.fill();
-  const bx=Math.max(2,Math.min(X-w/2,cw-w-2));ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(bx,Y-10,w,20,6);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(txt,bx+7,Y+.5);
+  const bx=Math.max(2,Math.min(X-w/2,cw-w-2));ctx.shadowColor=col;ctx.shadowBlur=16;ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(bx,Y-10,w,20,6);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.fillText(txt,bx+7,Y+.5);
   if(t.x!=null&&t.x>=i0){const r=t.k==='tp'?'TP ✓':t.k==='sl'?'SL':'⏱',rc=t.k==='tp'?'#16c784':t.k==='sl'?'#ff4d5a':'#f5b800';ctx.fillStyle=rc;ctx.fillText(r,Math.min(x(t.x)+8,cw-30),y(t.xp))}});
  const c=C[C.length-1],py=y(c.c),col=c.c>=c.o?'#16c784':'#ff4d5a';
  ctx.strokeStyle=col;ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(0,py);ctx.lineTo(cw,py);ctx.stroke();ctx.setLineDash([]);
- ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(cw+2,py-11,RA-4,22,5);ctx.fill();ctx.fillStyle='#fff';ctx.font='700 12px "JetBrains Mono",monospace';ctx.fillText(c.c.toFixed(2),cw+7,py+.5);
+ ctx.shadowColor=col;ctx.shadowBlur=14;ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(cw+2,py-11,RA-4,22,5);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.font='700 12px "JetBrains Mono",monospace';ctx.fillText(c.c.toFixed(2),cw+7,py+.5);
  const lx=x(C.length-1);ctx.fillStyle=col;ctx.globalAlpha=.25+.25*Math.sin(Date.now()/180);ctx.beginPath();ctx.arc(lx,py,7,0,7);ctx.fill();ctx.globalAlpha=1;
  const ch=(c.c-open0)/open0*100;$('px').textContent=c.c.toFixed(2);$('px').style.color=col;$('ch').textContent=(ch>=0?'+':'')+ch.toFixed(2)+'%';$('ch').style.color=ch>=0?'#16c784':'#ff4d5a'}
+
+const G='#f5b800',U='#16c784',D='#ff4d5a',M='#5f6a7d';
+const cnd=(x,o,c,h,l,w=10)=>{const col=c>=o?U:D;return `<line x1="${x}" x2="${x}" y1="${h}" y2="${l}" stroke="${col}" stroke-width="1.5"/><rect x="${x-w/2}" y="${Math.min(o,c)}" width="${w}" height="${Math.max(2,Math.abs(o-c))}" fill="${col}"/>`};
+const glow='<defs><filter id="gw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+const series=(a,x0=20,dx=16)=>a.map((q,i)=>cnd(x0+i*dx,...q)).join('');
+const art={
+señal:glow+series([[60,70,55,75],[70,82,66,86],[82,78,74,88],[78,66,62,82],[66,58,54,70],[58,52,48,62],[52,62,48,66],[62,56,52,70],[56,44,40,60],[44,36,30,48]])+'<path d="M84 76l-6 9h12z" fill="#fff" filter="url(#gw)"/><rect x="50" y="90" width="68" height="20" rx="6" fill="'+U+'" filter="url(#gw)"/><text x="84" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">COMPRA</text>',
+emas:glow+series([[90,84,80,94],[84,86,78,90],[86,78,74,90],[78,70,66,82],[70,72,64,76],[72,60,56,76],[60,54,50,64],[54,48,44,58],[48,44,40,52],[44,36,32,48],[36,30,26,40]])+'<path d="M10 92C60 88 110 70 190 34" stroke="'+G+'" stroke-width="2.5" fill="none" filter="url(#gw)"/><path d="M10 100C80 98 130 86 190 62" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" fill="none"/><text x="14" y="114" fill="'+G+'" font-size="10" font-weight="700">— EMA 50</text><text x="80" y="114" fill="#cfd5df" font-size="10" font-weight="700">— EMA 200</text>',
+esto:glow+'<rect x="10" y="20" width="180" height="16" fill="'+D+'" opacity=".15"/><rect x="10" y="84" width="180" height="16" fill="'+U+'" opacity=".15"/><line x1="10" x2="190" y1="36" y2="36" stroke="'+M+'" stroke-dasharray="3 3"/><line x1="10" x2="190" y1="84" y2="84" stroke="'+M+'" stroke-dasharray="3 3"/><text x="14" y="32" fill="'+M+'" font-size="10">80</text><text x="14" y="97" fill="'+M+'" font-size="10">20</text><path d="M10 50C30 70 45 96 62 94S86 70 100 58 130 26 150 30 175 60 190 70" stroke="'+G+'" stroke-width="2.5" fill="none" filter="url(#gw)"/><circle cx="80" cy="84" r="6" fill="'+U+'" filter="url(#gw)"/><circle cx="160" cy="36" r="6" fill="'+D+'" filter="url(#gw)"/>',
+riesgo:glow+'<rect x="20" y="22" width="120" height="42" fill="'+U+'" opacity=".22"/><rect x="20" y="64" width="120" height="28" fill="'+D+'" opacity=".22"/><line x1="20" x2="140" y1="64" y2="64" stroke="#fff" stroke-dasharray="4 3"/><text x="146" y="26" fill="'+U+'" font-size="11" font-weight="700" filter="url(#gw)">TP</text><text x="146" y="68" fill="#fff" font-size="11">Entrada</text><text x="146" y="96" fill="'+D+'" font-size="11" font-weight="700" filter="url(#gw)">SL</text><text x="80" y="47" text-anchor="middle" fill="'+U+'" font-size="12" font-weight="700">1.5 R</text><text x="80" y="83" text-anchor="middle" fill="'+D+'" font-size="12" font-weight="700">1.5 ATR</text>',
+tiempo:glow+Array.from({length:18},(_,i)=>`<rect x="${12+i*10}" y="70" width="7" height="22" rx="2" fill="${i<12?G:'#3a3a44'}" ${i<12?'filter="url(#gw)"':''}/>`).join('')+'<text x="12" y="56" fill="#fff" font-size="13" font-weight="700">Vela 12 de 18</text><text x="12" y="112" fill="'+G+'" font-size="12" font-weight="700">⏱ quedan 30 min</text>',
+bos:glow+'<path d="M10 96L40 60 62 80 98 34 120 62 140 48 160 84 190 100" stroke="#cfd5df" stroke-width="2.2" fill="none"/><line x1="98" x2="190" y1="34" y2="34" stroke="'+U+'" stroke-dasharray="4 3" filter="url(#gw)"/><text x="150" y="28" fill="'+U+'" font-size="11" font-weight="700">BOS</text><line x1="120" x2="175" y1="62" y2="62" stroke="'+D+'" stroke-dasharray="4 3" filter="url(#gw)"/><text x="132" y="76" fill="'+D+'" font-size="11" font-weight="700">CHoCH</text>',
+cambio:glow+'<rect x="0" y="0" width="100" height="120" fill="'+D+'" opacity=".1"/><rect x="100" y="0" width="100" height="120" fill="'+U+'" opacity=".12"/><path d="M10 30L40 50 60 44 90 86 110 70 130 78 160 40 190 24" stroke="#cfd5df" stroke-width="2.2" fill="none"/><rect x="92" y="94" width="104" height="18" rx="6" fill="'+U+'" filter="url(#gw)"/><text x="144" y="106.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="700">▲ NUEVA TENDENCIA</text>',
+puntos:glow+['5m','15m','30m','1h','4h','D'].map((t,i)=>`<circle cx="${25+i*30}" cy="54" r="9" fill="${i===4?D:U}" filter="url(#gw)"/><text x="${25+i*30}" y="82" text-anchor="middle" fill="${M}" font-size="11">${t}</text>`).join('')+'<text x="100" y="108" text-anchor="middle" fill="'+U+'" font-size="12" font-weight="700">5 de 6 alcistas</text>',
+tabla:glow+[['HOY',''],['Operaciones','5'],['TP / SL','2 / 1'],['Parciales','2'],['Winrate','67%']].map((r,i)=>`<text x="30" y="${28+i*20}" fill="${r[1]?'#9aa3b2':'#fff'}" font-size="12" font-weight="${r[1]?400:700}">${r[0]}</text><text x="170" y="${28+i*20}" text-anchor="end" fill="${i===4?G:'#fff'}" font-size="12" font-weight="700" ${i===4?'filter="url(#gw)"':''}>${r[1]}</text>`).join(''),
+alerta:glow+'<rect x="56" y="8" width="88" height="104" rx="12" fill="#1a1f2b" stroke="#2e3646"/><rect x="62" y="34" width="76" height="34" rx="6" fill="'+G+'" filter="url(#gw)"/><text x="100" y="48" text-anchor="middle" fill="#221700" font-size="8" font-weight="700">XAUUSD COMPRA</text><text x="100" y="60" text-anchor="middle" fill="#221700" font-size="8">SL · TP</text>'};
+const xps=[
+['señal','Señal de entrada','COMPRA y VENTA con su SL y TP','Cuando se cumplen las reglas, al cierre de la vela aparece una etiqueta con el <b>precio de entrada</b>, el <b>stop (SL)</b> y el <b>objetivo (TP)</b>, más una flecha blanca en la vela. Al cerrar la operación aparece otra flecha y el resultado.','Úsala como tu plan: entra con esos tres precios, sin cambiarlos.'],
+['emas','EMA 50 y EMA 200','El filtro de tendencia','La <b>EMA 200</b> (blanca) es la tendencia principal: el indicador solo compra por encima de ella y solo vende por debajo. La <b>EMA 50</b> (amarilla) muestra la tendencia de corto plazo y te ayuda a ver si el impulso acompaña.','Si el precio está pegado a la EMA 200 y la cruza a cada rato, el mercado está indeciso: mejor esperar.'],
+['esto','Estocástico (14, 3)','El momento de entrar','Mide dónde está el cierre dentro del rango de las últimas 14 velas, de 0 a 100. Por debajo de 20 el oro está «barato» en el corto plazo, y por encima de 80, «caro». La señal llega cuando <b>sale</b> de esa zona, no cuando entra.','Así no compras en plena caída: esperas a que el precio empiece a girar a tu favor.'],
+['riesgo','Stop con ATR y objetivo 1.5 R','Tu riesgo, calculado solo','El <b>ATR</b> mide cuánto se mueve el oro por vela en este momento. El stop se pone a 1.5 ATR, así que se adapta a la volatilidad: más lejos en días agitados, más cerca en días tranquilos. El objetivo está a <b>1.5 veces</b> esa distancia.','Antes de entrar calcula cuánto perderías si toca el SL y ajusta el lote a ese número.'],
+['tiempo','Cierre por tiempo','18 velas = 1 h 30','Si la operación no toca ni el stop ni el objetivo en 18 velas de 5 minutos, el indicador la cierra y te manda la alerta. En la tabla verás los minutos que le quedan a la operación abierta.','Evita que una operación que no va a ningún lado te ocupe la cuenta y la cabeza toda la tarde.'],
+['bos','BOS y CHoCH','La estructura del mercado','El indicador busca los máximos y mínimos importantes. Cuando una vela <b>cierra</b> por encima de un máximo o por debajo de un mínimo, dibuja una línea. <b>BOS</b> significa que la tendencia continúa; <b>CHoCH</b>, que cambió de dirección.','Un BOS a favor de tu señal la refuerza; un CHoCH en contra es aviso de cuidado.'],
+['cambio','Nueva tendencia','Aviso de cambio de dirección','Con cada CHoCH aparece la etiqueta «NUEVA TENDENCIA ALCISTA» o «BAJISTA» y el fondo del gráfico se tiñe de verde o de rojo según la estructura actual. También te llega una alerta.','De un vistazo sabes hacia dónde va el mercado sin dibujar nada.'],
+['puntos','Seis temporalidades','5m, 15m, 30m, 1h, 4h y diario','Cada punto mira si el precio está por encima (verde) o por debajo (rojo) de su EMA 50 en esa temporalidad. Es un resumen de la tendencia de todo el mercado, del corto al largo plazo.','Las mejores señales son las que van en la misma dirección que la mayoría de los puntos.'],
+['tabla','Tabla de estadísticas','Hoy, semana y mes','Cuenta tus operaciones y las separa en <b>ganadas (TP)</b>, <b>perdidas (SL)</b> y <b>parciales</b> (cerradas por tiempo), con el winrate de cada periodo. «HOY» empieza a la medianoche de tu zona horaria.','Te dice la verdad sobre tu operativa: si el winrate baja varios días, toca parar y revisar.'],
+['alerta','Alertas','Al celular o al correo','Puedes crear alertas para cada entrada, para el cierre por tiempo y para cada cambio de tendencia. Llegan con el precio, el SL y el TP en el mensaje.','Operas sin estar pegado a la pantalla: la señal te busca a ti.']];
+$('xp').innerHTML=xps.map(x=>`<div class="xr"><div class="art"><svg viewBox="0 0 200 120" font-family="Red Hat Text,sans-serif">${art[x[0]]}</svg></div><div><span class="tg">${x[2]}</span><h3>${x[1]}</h3><p>${x[3]}</p><p class="use">${x[4]}</p></div></div>`).join('');
+
+const off=-new Date().getTimezoneOffset()/60,toL=h=>((h+off)%24+24)%24;
+$('tz').textContent='Horario aproximado en tu hora local (GMT'+(off>=0?'+':'')+off+'). Puede moverse 1 hora con el cambio de horario.';
+const ses=[['Asia',23,8,'#3a3a44'],['Londres',7,16,G],['Nueva York',12,21,G],['Mejor momento',12,16,U]];
+const seg=(a,b,col)=>{a=toL(a);b=toL(b);const parts=b>a?[[a,b]]:[[a,24],[0,b]];return parts.map(q=>`<i style="left:${q[0]/24*100}%;width:${(q[1]-q[0])/24*100}%;background:${col};box-shadow:0 0 14px ${col==='#3a3a44'?'transparent':col}"></i>`).join('')};
+const nowH=new Date().getHours()+new Date().getMinutes()/60;
+$('trk').innerHTML=ses.map(z=>`<span>${z[0]}</span><div class="bar">${seg(z[1],z[2],z[3])}<b class="now" style="left:${nowH/24*100}%"></b></div>`).join('')+'<span></span><div class="hrs">'+[0,3,6,9,12,15,18,21,24].map(h=>`<b style="left:${h/24*100}%">${h}h</b>`).join('')+'</div>';
 new ResizeObserver(size).observe(box);dots();
 const tape=[['XAUUSD','señal de COMPRA confirmada'],['Tendencia','5m · 15m · 1h alcistas'],['Objetivo','1.5 R por operación'],['Cierre','automático a 1 h 30'],['Tabla','winrate de hoy, semana y mes'],['Alertas','al entrar y al cambiar la tendencia']];
 const th=tape.map(t=>`<span><b>${t[0]}</b> · ${t[1]}</span>`).join('');$('tape').innerHTML=th+th;
