@@ -5,206 +5,300 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Indicador Oro Estocástico</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="darkreader-lock">
+<meta name="color-scheme" content="light only">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Red+Hat+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion (product page), sober
-   IDEA a TradingView chart of gold: the product is the chart itself
-   PICTURE large live-drawn XAUUSD 5m chart with EMAs, COMPRA label, stats table, timeframe dots
-   COLOUR deep graphite ground, gold accent, chart green/red as working colours
-   TYPE Red Hat Display + Red Hat Text
-   LAYOUT title left + chart right on laptop; title, chart, CTA stacked on phone */
-:root{color-scheme:light;--bg:#ffffff;--panel:#fff8e6;--line:#f0e2bd;--ink:#16130a;--mute:#5d5643;--gold:#f5b800;--gold2:#ffd84a;--up:#12a150;--dn:#e8362f}
-.hero-band{background:radial-gradient(1200px 500px at 85% 10%,#fff1b8,transparent 60%),linear-gradient(180deg,#fffaea,#ffffff)}
-.card{--line:#262c38;--mute:#9aa3b2;--ink:#eef0f4;--up:#26c281;--dn:#ff5a52;background:#11151d;border-color:#11151d;box-shadow:0 20px 50px -20px rgba(180,130,0,.45)}
-.chart-top b{color:#fff}
+/* VOICE occasion: a product page that has to sell, confident and bright
+   IDEA a live trading terminal: the page opens on the indicator actually working
+   PICTURE large canvas chart of gold, candles forming in real time, signals with TP/SL zones, live stats
+   COLOUR warm white ground, gold #f5b800 leads, terminal black, buy green / sell red
+   TYPE Red Hat Display 900 + Red Hat Text, JetBrains Mono for prices
+   LAYOUT laptop: title column left, terminal right (7/12); phone: title, terminal, buttons */
+:root{color-scheme:light only;--bg:#fffdf7;--bg2:#fff6dc;--ink:#15120a;--mute:#5f5843;--line:#efe3c2;--gold:#f5b800;--gold2:#ffd84a;--gold3:#c98f00;--term:#0a0d13;--term2:#121722;--tline:#1d2431;--tmute:#7d879a;--up:#16c784;--dn:#ff4d5a;--wa:#25d366}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;margin:0;overflow-x:clip}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
-a{color:inherit}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.025em;line-height:1.04;margin:0}
+a{color:inherit;text-decoration:none}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(48px,7vw,96px)}
 .wrap{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font:800 17px "Red Hat Display",sans-serif}
-.logo i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--gold2),var(--gold));display:grid;place-items:center;color:#2a1d00;font-style:normal;font-size:14px}
-nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--mute);flex-wrap:wrap}
-nav ul a{text-decoration:none}nav ul a:hover{color:var(--ink)}
-.hero{display:grid;gap:40px;align-items:center}
-@media(min-width:900px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-.kick{color:#b07d00;font-weight:600;font-size:15px;margin-bottom:14px}
-h1{font-size:clamp(36px,5vw,56px);font-weight:800}
-h1 span{background:linear-gradient(90deg,#f5a400,#ffcc1a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--mute);font-size:17px;margin:18px 0 26px;max-width:34em}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,253,247,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-block:12px}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font:900 18px "Red Hat Display",sans-serif;white-space:nowrap}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--gold2),var(--gold3));display:grid;place-items:center;color:#2a1d00;font-style:normal;font-size:14px;box-shadow:0 4px 14px -4px rgba(201,143,0,.7)}
+.menu{display:flex;gap:22px;align-items:center;font-size:15px;color:var(--mute);font-weight:500}
+.menu a:hover{color:var(--ink)}
+@media(max-width:760px){.menu .opt{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font:700 16px "Red Hat Text",sans-serif;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#04210f;box-shadow:0 10px 30px -10px rgba(37,211,102,.8)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.btn svg{width:20px;height:20px;flex:none}
+.hero{background:radial-gradient(900px 520px at 78% 30%,#ffe9a3 0,rgba(255,233,163,0) 70%),radial-gradient(600px 400px at 0% 100%,#fff0c4 0,rgba(255,240,196,0) 70%),var(--bg);padding-top:clamp(36px,5vw,72px)}
+.hgrid{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+@media(min-width:980px){.hgrid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.live{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;font-size:14px;font-weight:600;color:var(--mute)}
+.live b{width:9px;height:9px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 rgba(22,199,132,.6);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(22,199,132,0)}100%{box-shadow:0 0 0 0 rgba(22,199,132,0)}}
+h1{font-size:clamp(40px,4.7vw,68px);font-weight:900;margin:20px 0 0}
+.gold{color:var(--gold3)}
+@supports (-webkit-background-clip:text) or (background-clip:text){.gold{background:linear-gradient(100deg,#e29a00,#ffc400 45%,#e29a00);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}}
+@keyframes shine{to{background-position:-200% 0}}
+.lead{color:var(--mute);font-size:18px;margin:22px 0 30px;max-width:32em}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px "Red Hat Text",sans-serif;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.btn.main{background:var(--gold);border-color:var(--gold);color:#221700}
-.btn:hover{filter:brightness(1.1)}.btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-.facts{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
-.facts b{display:block;font:800 24px "Red Hat Display",sans-serif;color:var(--ink)}
-.facts span{font-size:13px;color:var(--mute)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.chart-top{display:flex;justify-content:space-between;padding:12px 16px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
-.chart-top b{color:var(--ink)}
-.fig{position:relative;height:clamp(320px,38vw,440px)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.cap{font-size:13px;color:var(--mute);text-align:center;margin-top:10px}
-h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-bottom:12px}
-.sub{color:var(--mute);max-width:44em;margin:0 0 30px}
-.rules{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
-.rule{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
-.rule h3{font-size:20px;margin-bottom:8px}
-.rule p{margin:0;color:var(--mute);font-size:15px}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:12px}
-.t-up{background:color-mix(in srgb,var(--up) 18%,transparent);color:var(--up)}
-.t-dn{background:color-mix(in srgb,var(--dn) 18%,transparent);color:var(--dn)}
-.t-g{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}
-.feat{display:grid;gap:0 40px}
-@media(min-width:760px){.feat{grid-template-columns:1fr 1fr}}
-.feat div{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
-.feat svg{width:28px;height:28px}
-.feat b{display:block;font-weight:600}.feat span{color:var(--mute);font-size:15px}
-.split{display:grid;gap:40px}
-@media(min-width:900px){.split{grid-template-columns:1fr 1fr}}
-ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
-ol.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;padding:12px 0}
-ol.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--gold);color:#221700;font-weight:800;display:grid;place-items:center}
-ol.steps span{color:var(--mute);font-size:15px;display:block}
-ul.rec{margin:0;padding:0;list-style:none}
-ul.rec li{padding:12px 0 12px 26px;border-bottom:1px solid var(--line);position:relative;color:var(--mute)}
-ul.rec li::before{content:"";position:absolute;left:4px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
-ul.rec b{color:var(--ink);font-weight:600}
-.risk{border:1px solid color-mix(in srgb,var(--dn) 45%,var(--line));background:color-mix(in srgb,var(--dn) 7%,var(--panel));border-radius:14px;padding:20px 22px;color:var(--mute);font-size:15px;margin-top:22px}
-.risk b{color:var(--ink)}
-details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:22px}
-summary{cursor:pointer;padding:16px 20px;font-weight:600}
-pre{overflow-x:auto;margin:0;padding:18px 20px;border-top:1px solid var(--line);font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#cfd5df;background:#11151d;border-radius:0 0 14px 14px;max-height:460px}
-.cta{text-align:center;background:linear-gradient(135deg,#ffd84a,#f5b800)}
-.cta .sub{color:#4a3a00}.cta .btn.main{background:#16130a;border-color:#16130a;color:#ffd84a}.cta .btn{border-color:#16130a}
-#ok{color:#16130a!important}
-.rule{box-shadow:0 8px 24px -16px rgba(180,130,0,.5)}
-.cta h2{margin-bottom:12px}.cta .btns{justify-content:center}
-#ok{color:var(--up);font-size:14px;min-height:22px;margin-top:12px}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(18px,3vw,40px);margin-top:34px}
+.facts b{display:block;font:900 30px "Red Hat Display",sans-serif;white-space:nowrap}
+.facts span{font-size:14px;color:var(--mute)}
+.term{background:var(--term);border-radius:22px;color:#e9edf5;box-shadow:0 40px 80px -30px rgba(120,85,0,.55),0 0 0 1px rgba(0,0,0,.4);overflow:hidden;position:relative}
+.thead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--tline);flex-wrap:wrap}
+.sym{display:flex;align-items:baseline;gap:10px;font-family:"JetBrains Mono",monospace}
+.sym b{font:800 15px "Red Hat Display",sans-serif;letter-spacing:.01em}
+.sym .px{font-size:20px;font-weight:700;transition:color .2s}
+.sym .ch{font-size:13px}
+.tf{display:flex;gap:4px;font-size:12px;color:var(--tmute)}
+.tf span{padding:3px 8px;border-radius:6px}.tf .on{background:var(--tline);color:#fff}
+.chart{position:relative;height:clamp(300px,34vw,430px)}
+.chart canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.toast{position:absolute;left:14px;top:12px;padding:8px 14px;border-radius:10px;font:700 14px "Red Hat Text",sans-serif;opacity:0;transform:translateY(-8px);transition:all .35s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--tline)}
+.stats div{padding:12px 10px;text-align:center;border-right:1px solid var(--tline)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:700 22px "JetBrains Mono",monospace;transition:transform .25s}
+.stats b.bump{transform:scale(1.3)}
+.stats span{font-size:12px;color:var(--tmute)}
+.tfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;background:var(--term2);flex-wrap:wrap}
+.dots{display:flex;gap:12px}
+.dots div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--tmute)}
+.dots i{width:12px;height:12px;border-radius:50%;transition:background .4s,box-shadow .4s}
+.trend{font-size:13px;font-weight:700}
+.cap{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
+.tape{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding-block:14px;font:600 15px "Red Hat Text",sans-serif}
+.tape div{display:inline-flex;gap:48px;animation:tape 32s linear infinite;padding-left:48px}
+.tape span b{color:var(--gold2)}
+@keyframes tape{to{transform:translateX(-50%)}}
+.sec-h{display:grid;gap:14px;margin-bottom:40px}
+@media(min-width:900px){.sec-h{grid-template-columns:1fr 1fr;align-items:end}}
+h2{font-size:clamp(34px,4.2vw,54px);font-weight:900}
+.sec-h p{color:var(--mute);font-size:18px;margin:0}
+.rules{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(16em,1fr))}
+.rule{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.rule:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(120,85,0,.45)}
+.rule .big{position:absolute;right:-6px;top:-18px;font:900 120px "Red Hat Display",sans-serif;opacity:.07}
+.rule h3{font-size:24px;margin:14px 0 8px}
+.rule p{margin:0;color:var(--mute)}
+.pill{display:inline-flex;gap:6px;align-items:center;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+.p-up{background:rgba(22,199,132,.14);color:#0b8f5c}.p-dn{background:rgba(255,77,90,.13);color:#d12634}.p-g{background:rgba(245,184,0,.18);color:#9a6c00}
+.dark{background:var(--term);color:#eef1f6}
+.dark .sec-h p{color:#9aa3b5}
+.feat{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.feat div{background:var(--term2);border:1px solid var(--tline);border-radius:18px;padding:22px;transition:border-color .2s,transform .2s}
+.feat div:hover{border-color:var(--gold);transform:translateY(-3px)}
+.feat svg{width:40px;height:40px;margin-bottom:14px}
+.feat b{display:block;font:800 18px "Red Hat Display",sans-serif;margin-bottom:6px}
+.feat span{color:#9aa3b5;font-size:15px}
+.steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));counter-reset:s}
+.steps div{counter-increment:s;padding-top:22px;border-top:3px solid var(--gold)}
+.steps div::before{content:counter(s);font:900 46px "Red Hat Display",sans-serif;color:var(--gold3);display:block;line-height:1;margin-bottom:10px}
+.steps b{font:800 19px "Red Hat Display",sans-serif;display:block;margin-bottom:4px}
+.steps span{color:var(--mute)}
+.two{display:grid;gap:22px;margin-top:56px}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+.box h3{font-size:26px;margin-bottom:12px}
+.box ul{margin:0;padding:0;list-style:none}
+.box li{padding:11px 0 11px 30px;position:relative;border-bottom:1px solid var(--line);color:var(--mute)}
+.box li:last-child{border-bottom:0}
+.box li::before{content:"✓";position:absolute;left:0;top:10px;color:var(--gold3);font-weight:900}
+.box li b{color:var(--ink)}
+.risk{background:#fff4f4;border-color:#ffd2d5}
+.risk p{color:#6b3a3e;margin:0}
+.cta{background:linear-gradient(120deg,#ffc400,#f5b800 40%,#ffdb4d);text-align:center;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(38px,5vw,64px)}
+.cta p{font-size:18px;color:#4a3800;margin:14px auto 30px;max-width:36em}
+.cta .btns{justify-content:center}
+.cta .btn{border-color:#15120a}
+.cta .num{display:block;margin-top:18px;font:700 16px "JetBrains Mono",monospace;color:#3a2c00}
+footer{background:var(--ink);color:#b9b29c;font-size:14px;padding-block:28px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.float{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.9);animation:bob 3s ease-in-out infinite}
+.float svg{width:32px;height:32px}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media(max-width:600px){.stats b{font-size:18px}.stats span{font-size:11px}.stats div{padding:10px 4px}.facts b{font-size:24px}.tf{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 
-<nav><div class="wrap">
-  <div class="logo"><i>Au</i>Oro Estocástico</div>
-  <ul><li><a href="https://wa.me/573052044629?text=Hola%2C%20quiero%20acceso%20al%20indicador%20Oro%20Estoc%C3%A1stico.%20Mi%20usuario%20de%20TradingView%20es%3A%20" style="color:#12a150;font-weight:600">WhatsApp</a></li><li><a href="#como">Cómo funciona</a></li><li><a href="#grafico">Qué ves</a></li><li><a href="#instalar">Instalar</a></li><li><a href="#riesgo">Riesgo</a></li></ul>
+<nav class="pad"><div class="wrap">
+  <a class="logo" href="#"><i>Au</i>Oro Estocástico</a>
+  <div class="menu"><a class="opt" href="#como">Cómo funciona</a><a class="opt" href="#ves">Qué ves</a><a class="opt" href="#empezar">Empezar</a><a class="btn wa sm wa-link" href="#">WhatsApp</a></div>
 </div></nav>
 
-<section class="band hero-band"><div class="wrap hero">
+<header class="hero pad band" style="padding-bottom:clamp(40px,5vw,72px)"><div class="wrap hgrid">
   <div>
-    <div class="kick">Indicador para TradingView · XAUUSD 5 min</div>
-    <h1>El oro, con <span>señales claras</span> y su propio marcador</h1>
-    <p class="lead">Un indicador que marca cada COMPRA y VENTA en el oro con su stop y su objetivo, lee la tendencia en seis temporalidades y lleva la cuenta de tu día, tu semana y tu mes.</p>
-    <div class="btns"><a class="btn main" href="https://wa.me/573052044629?text=Hola%2C%20quiero%20acceso%20al%20indicador%20Oro%20Estoc%C3%A1stico.%20Mi%20usuario%20de%20TradingView%20es%3A%20">Escríbeme por WhatsApp</a><a class="btn" href="#como">Ver cómo funciona</a></div>
-    <div class="facts"><div><b>5 min</b><span>temporalidad</span></div><div><b>1.5 R</b><span>objetivo por operación</span></div><div><b>1 h 30</b><span>cierre por tiempo</span></div></div>
+    <span class="live"><b></b>Indicador para TradingView · XAUUSD 5 min</span>
+    <h1>El oro, con <span class="gold">señales claras</span> y su propio marcador</h1>
+    <p class="lead">Marca cada COMPRA y VENTA en el oro con su stop y su objetivo, lee la tendencia en seis temporalidades y lleva la cuenta de tu día, tu semana y tu mes.</p>
+    <div class="btns"><a class="btn wa wa-link" href="#"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Solicitar acceso</a><a class="btn" href="#como">Ver cómo funciona</a></div>
+    <div class="facts"><div><b>5 min</b><span>temporalidad</span></div><div><b>1.5 R</b><span>objetivo</span></div><div><b>1 h 30</b><span>cierre por tiempo</span></div></div>
   </div>
   <div>
-    <div class="card">
-      <div class="chart-top"><span><b>XAUUSD</b> · 5 min</span><span>Estrategia Oro Estocástico</span></div>
-      <div class="fig" id="fig"></div>
+    <div class="term">
+      <div class="thead">
+        <div class="sym"><b>XAUUSD</b><span class="px" id="px">4150.00</span><span class="ch" id="ch">+0.00%</span></div>
+        <div class="tf"><span>1m</span><span class="on">5m</span><span>15m</span><span>1h</span><span>4h</span><span>D</span></div>
+      </div>
+      <div class="chart" id="chart"><canvas id="cv"></canvas><div class="toast" id="toast"></div></div>
+      <div class="stats">
+        <div><b id="sOps">0</b><span>Operaciones</span></div>
+        <div><b id="sTp" style="color:var(--up)">0</b><span>Ganadas TP</span></div>
+        <div><b id="sSl" style="color:var(--dn)">0</b><span>Perdidas SL</span></div>
+        <div><b id="sTi">0</b><span>Parciales</span></div>
+        <div><b id="sWr" style="color:var(--gold2)">—</b><span>Winrate</span></div>
+      </div>
+      <div class="tfoot"><div class="dots" id="dots"></div><span class="trend" id="trend">—</span></div>
     </div>
-    <div class="cap">Imagen ilustrativa. No representa resultados reales.</div>
+    <div class="cap">Simulación animada con fines ilustrativos. No son datos ni resultados reales.</div>
   </div>
-</div></section>
+</div></header>
 
-<section class="band" id="como"><div class="wrap">
-  <h2>Cómo funciona</h2>
-  <p class="sub">Tres reglas, siempre las mismas. Solo opera a favor de la tendencia principal y cada operación sale con su salida ya definida.</p>
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<section class="band pad" id="como"><div class="wrap">
+  <div class="sec-h"><h2>Tres reglas.<br>Siempre las mismas.</h2><p>Solo opera a favor de la tendencia principal, y cada operación sale con su stop, su objetivo y su hora de cierre ya definidos.</p></div>
   <div class="rules">
-    <div class="rule"><span class="tag t-up">▲ Compra</span><h3>Encima de la EMA 200</h3><p>El precio está por encima de la EMA 200 y el Estocástico (14, 3) sale de la zona de 20 hacia arriba.</p></div>
-    <div class="rule"><span class="tag t-dn">▼ Venta</span><h3>Debajo de la EMA 200</h3><p>El precio está por debajo de la EMA 200 y el Estocástico baja desde la zona de 80.</p></div>
-    <div class="rule"><span class="tag t-g">⏱ Salida</span><h3>Stop, objetivo o tiempo</h3><p>Stop a 1.5 ATR, objetivo a 1.5 veces el riesgo. Si no toca ninguno, cierra a las 18 velas (1 h 30).</p></div>
+    <div class="rule"><span class="big">↑</span><span class="pill p-up">▲ Compra</span><h3>Encima de la EMA 200</h3><p>El precio está por encima de la EMA 200 y el Estocástico (14, 3) sale de la zona de 20 hacia arriba.</p></div>
+    <div class="rule"><span class="big">↓</span><span class="pill p-dn">▼ Venta</span><h3>Debajo de la EMA 200</h3><p>El precio está por debajo de la EMA 200 y el Estocástico baja desde la zona de 80.</p></div>
+    <div class="rule"><span class="big">⏱</span><span class="pill p-g">⏱ Salida</span><h3>Stop, objetivo o tiempo</h3><p>Stop a 1.5 ATR y objetivo a 1.5 veces el riesgo. Si no toca ninguno, cierra a las 18 velas (1 h 30).</p></div>
   </div>
 </div></section>
 
-<section class="band" id="grafico"><div class="wrap">
-  <h2>Todo lo que ves en el gráfico</h2>
-  <p class="sub">Cada elemento se puede encender o apagar desde los ajustes del indicador.</p>
+<section class="band pad dark" id="ves"><div class="wrap">
+  <div class="sec-h"><h2>Todo lo que ves en tu gráfico</h2><p>Cada elemento se enciende o se apaga desde los ajustes. Tú decides qué tan limpio lo quieres.</p></div>
   <div class="feat" id="feat"></div>
 </div></section>
 
-<section class="band" id="instalar"><div class="wrap split">
-  <div>
-    <h2>Empieza en 4 pasos</h2>
-    <ol class="steps">
-      <li><div><b>Abre XAUUSD en 5 minutos</b><span>En TradingView, con el símbolo del oro de tu bróker.</span></div></li>
-      <li><div><b>Solicita tu acceso</b><span>Escríbenos por <a href="https://wa.me/573052044629?text=Hola%2C%20quiero%20acceso%20al%20indicador%20Oro%20Estoc%C3%A1stico.%20Mi%20usuario%20de%20TradingView%20es%3A%20">WhatsApp (+57 305 204 4629)</a> con tu usuario de TradingView y te damos acceso.</span></div></li>
-      <li><div><b>Añádelo al gráfico</b><span>En Indicadores → «Solo por invitación», elige Oro Estocástico.</span></div></li>
-      <li><div><b>Ajusta tu zona horaria</b><span>En Ajustes → Paneles, para que «HOY» empiece a tu medianoche (por defecto GMT-6).</span></div></li>
-    </ol>
+<section class="band pad" id="empezar"><div class="wrap">
+  <div class="sec-h"><h2>Empieza en 4 pasos</h2><p>Sin instalar nada raro: el indicador se activa en tu propia cuenta de TradingView.</p></div>
+  <div class="steps">
+    <div><b>Escríbenos por WhatsApp</b><span>Envíanos tu usuario de TradingView.</span></div>
+    <div><b>Te damos acceso</b><span>Activamos el indicador en tu cuenta.</span></div>
+    <div><b>Añádelo al gráfico</b><span>Indicadores → «Solo por invitación» → Oro Estocástico, en XAUUSD 5 min.</span></div>
+    <div><b>Ajusta tu hora</b><span>En Ajustes → Paneles, para que «HOY» empiece a tu medianoche.</span></div>
   </div>
-  <div>
-    <h2>Recomendaciones de uso</h2>
-    <ul class="rec">
-      <li><b>Pruébalo primero en demo</b> o en una cuenta cent antes de usar dinero real.</li>
+  <div class="two">
+    <div class="box"><h3>Recomendaciones de uso</h3><ul>
+      <li><b>Pruébalo primero en demo</b> o en una cuenta cent.</li>
       <li><b>Evita las noticias fuertes</b> (NFP, IPC, FOMC): el oro se mueve sin respetar el stop.</li>
       <li><b>Las órdenes las pones tú.</b> El indicador avisa; no opera en tu cuenta.</li>
-      <li><b>El precio del CFD puede diferir</b> del que ve TradingView según el bróker.</li>
-    </ul>
+      <li><b>El precio del CFD puede diferir</b> del que muestra TradingView según el bróker.</li></ul></div>
+    <div class="box risk"><h3>Riesgo</h3><p>Ningún indicador garantiza ganancias. En nuestras pruebas históricas la estrategia quedó cerca del punto de equilibrio. El apalancamiento multiplica las pérdidas y puedes perder parte o todo tu capital. Herramienta educativa, no es asesoría financiera.</p></div>
   </div>
-</div>
-<div class="wrap">
-  <div class="risk" id="riesgo"><b>Riesgo:</b> ningún indicador garantiza ganancias. En nuestras pruebas históricas (agosto–noviembre 2026, velas de 5 min) la estrategia quedó cerca del punto de equilibrio. El apalancamiento multiplica las pérdidas y puedes perder parte o todo tu capital. Herramienta educativa, no es asesoría financiera.</div>
 </div></section>
 
-<section class="band cta" id="acceso"><div class="wrap">
+<section class="band pad cta"><div class="wrap">
   <h2>Ponlo en tu gráfico hoy</h2>
-  <p class="sub" style="margin-inline:auto">Escríbenos por WhatsApp con tu usuario de TradingView y te activamos el indicador. WhatsApp: +57 305 204 4629</p>
-  <div class="btns"><a class="btn main" href="https://wa.me/573052044629?text=Hola%2C%20quiero%20acceso%20al%20indicador%20Oro%20Estoc%C3%A1stico.%20Mi%20usuario%20de%20TradingView%20es%3A%20">Solicitar acceso por WhatsApp</a><a class="btn" href="#instalar">Ver los pasos</a></div>
+  <p>Escríbenos por WhatsApp con tu usuario de TradingView y te activamos el indicador.</p>
+  <div class="btns"><a class="btn wa wa-link" href="#"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Escríbeme por WhatsApp</a></div>
+  <span class="num">+57 305 204 4629</span>
 </div></section>
 
-<footer class="band"><div class="wrap"><span>Oro Estocástico · indicador para TradingView</span><span>WhatsApp +57 305 204 4629 · Uso educativo. No es asesoría financiera.</span></div></footer>
+<footer class="pad"><div class="wrap"><span>Oro Estocástico · indicador para TradingView</span><span>WhatsApp +57 305 204 4629 · Uso educativo. No es asesoría financiera.</span></div></footer>
+
+<a class="float wa-link" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#wa" fill="#fff"/></svg></a>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4z"/></symbol></svg>
 
 <script>
 {
-const feats=[
-["arrow","Señales COMPRA / VENTA","Etiqueta con precio de entrada, SL y TP, y flechas blancas de entrada y salida."],
-["ema","EMA 50 y EMA 200","La 200 filtra la dirección; la 50 muestra la tendencia de corto plazo."],
-["bos","BOS y CHoCH","Rupturas de estructura en verde hacia arriba y en rojo hacia abajo."],
-["trend","Nueva tendencia","Aviso y fondo suave verde o rojo cuando la estructura cambia de dirección."],
-["dots","Seis temporalidades","Puntos de 5m, 15m, 30m, 1h, 4h y diario: verde alcista, rojo bajista."],
-["table","Tabla de estadísticas","Hoy, semana y mes: operaciones, TP, SL, parciales y winrate."],
-["bell","Alertas","Aviso al entrar, al cerrar por tiempo y al cambiar la tendencia."],
-["clock","Cierre por tiempo","Si no toca stop ni objetivo, te dice cuándo salir y cuánto falta."]];
-const ic={arrow:'<path d="M14 4v20M7 11l7-7 7 7" stroke="var(--up)" stroke-width="2.4" fill="none" stroke-linecap="round"/>',ema:'<path d="M3 20C9 18 12 9 25 7" stroke="var(--gold)" stroke-width="2.2" fill="none"/><path d="M3 23C11 22 15 15 25 13" stroke="#fff" stroke-width="2.2" fill="none" opacity=".7"/>',bos:'<path d="M3 14h22" stroke="var(--up)" stroke-width="2" stroke-dasharray="3 3"/><path d="M5 22l6-12 5 8 7-14" stroke="var(--ink)" stroke-width="2" fill="none"/>',trend:'<rect x="3" y="3" width="22" height="22" rx="5" fill="var(--up)" opacity=".25"/><path d="M7 19l6-6 4 3 5-7" stroke="var(--up)" stroke-width="2.4" fill="none"/>',dots:'<circle cx="6" cy="14" r="3.5" fill="var(--up)"/><circle cx="14" cy="14" r="3.5" fill="var(--up)"/><circle cx="22" cy="14" r="3.5" fill="var(--dn)"/>',table:'<rect x="4" y="4" width="20" height="20" rx="3" stroke="var(--gold)" stroke-width="2" fill="none"/><path d="M4 11h20M4 17h20M13 4v20" stroke="var(--gold)" stroke-width="1.6"/>',bell:'<path d="M8 19V13a6 6 0 0 1 12 0v6l2 2H6z" stroke="var(--gold)" stroke-width="2" fill="none"/><circle cx="14" cy="24" r="2" fill="var(--gold)"/>',clock:'<circle cx="14" cy="14" r="10" stroke="var(--gold)" stroke-width="2" fill="none"/><path d="M14 8v6l4 3" stroke="var(--gold)" stroke-width="2" fill="none"/>'};
-document.getElementById('feat').innerHTML=feats.map(f=>`<div><svg viewBox="0 0 28 28">${ic[f[0]]}</svg><p style="margin:0"><b>${f[1]}</b><span>${f[2]}</span></p></div>`).join('');
+const WA='https://wa.me/573052044629?text='+encodeURIComponent('Hola, quiero acceso al indicador Oro Estocástico. Mi usuario de TradingView es: ');
+document.querySelectorAll('.wa-link').forEach(a=>a.href=WA);
 
-let s=42;const r=()=>(s=s*16807%2147483647)/2147483647;
-const N=64,C=[];let p=4180;
-for(let i=0;i<N;i++){const d=i<18?-2.2:i<26?.4:2.6;const o=p,c=o+d+(r()-.5)*9;C.push({o,c,h:Math.max(o,c)+r()*4,l:Math.min(o,c)-r()*4});p=c}
-const ema=(n)=>{let k=2/(n+1),e=C[0].c;return C.map(x=>e=x.c*k+e*(1-k))};
-const e50=ema(14),e200=ema(40).map((v,i)=>v-10+i*.05);
-const fig=document.getElementById('fig');
-const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight,narrow=W<520;
- const TW=narrow?0:170,cw=W-TW-14,top=18,bot=56;
- const lo=Math.min(...C.map(x=>x.l))-8,hi=Math.max(...C.map(x=>x.h))+8;
- const y=v=>top+(hi-v)/(hi-lo)*(H-top-bot),bw=cw/N,x=i=>8+i*bw+bw/2;
- let g='';
- for(let k=0;k<5;k++){const v=lo+(hi-lo)*k/4;g+=`<line x1="0" x2="${cw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`}
- g+=`<rect x="${x(26)}" y="${top}" width="${cw-x(26)}" height="${H-top-bot}" fill="var(--up)" opacity=".06"/>`;
- C.forEach((k,i)=>{const col=k.c>=k.o?'var(--up)':'var(--dn)';g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(k.h)}" y2="${y(k.l)}" stroke="${col}"/><rect x="${x(i)-bw*.32}" width="${bw*.64}" y="${y(Math.max(k.o,k.c))}" height="${Math.max(1.5,Math.abs(y(k.o)-y(k.c)))}" fill="${col}"/>`});
- const pl=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
- g+=`<path d="${pl(e50)}" stroke="var(--gold)" stroke-width="1.6" fill="none"/><path d="${pl(e200)}" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/>`;
- const bi=22,bl=Math.min(...C.slice(12,22).map(k=>k.l)),bh=C[17].h;
- g+=`<line x1="${x(10)}" x2="${x(29)}" y1="${y(bh)}" y2="${y(bh)}" stroke="var(--up)" stroke-dasharray="4 3"/><text x="${x(19)}" y="${y(bh)-6}" fill="var(--up)" font-size="12" text-anchor="middle">CHoCH</text>`;
- const ent=36,ep=C[ent].c,ly=Math.min(y(C[ent].l)+34,H-bot-8);
- g+=`<path d="M${x(ent)} ${y(C[ent].l)+6}l-5 9h10z" fill="#fff"/>`;
- g+=`<g transform="translate(${Math.max(4,x(ent)-52)},${ly})"><rect width="104" height="50" rx="6" fill="#1f8a4c"/><text x="8" y="16" font-size="12" font-weight="700" fill="#fff">COMPRA ${ep.toFixed(2)}</text><text x="8" y="31" font-size="11" fill="#fff">SL ~${(ep-12).toFixed(2)}</text><text x="8" y="44" font-size="11" fill="#fff">TP ~${(ep+18).toFixed(2)}</text></g>`;
- const xi=54;g+=`<line x1="${x(ent)}" y1="${y(ep)}" x2="${x(xi)}" y2="${y(C[xi].c)}" stroke="var(--up)" stroke-dasharray="2 3"/><text x="${x(xi)+6}" y="${y(C[xi].c)+4}" fill="var(--up)" font-size="12" font-weight="600">+18.00</text>`;
- const tf=['5m','15m','30m','1h','4h','D'],tc=[1,1,1,1,0,1];
- const dx=narrow?W-6*30-10:cw-6*30-6;g+=`<rect x="${dx-6}" y="${H-48}" width="${6*30+8}" height="40" rx="6" fill="#000" opacity=".45"/>`;
- tf.forEach((t,i)=>{g+=`<circle cx="${dx+12+i*30}" cy="${H-34}" r="6" fill="${tc[i]?'var(--up)':'var(--dn)'}"/><text x="${dx+12+i*30}" y="${H-14}" fill="var(--mute)" font-size="10" text-anchor="middle">${t}</text>`});
- if(!narrow){const rows=[['▲ Alcista','Fuera','var(--up)'],['HOY',''],['Operaciones','5'],['Ganadas (TP)','2','var(--up)'],['Perdidas (SL)','1','var(--dn)'],['Parciales','2'],['Winrate hoy','67%'],['SEMANA',''],['Winrate semana','58%'],['MES',''],['Winrate mes','61%']];
-  const tx=W-TW-4;g+=`<rect x="${tx}" y="10" width="${TW-6}" height="${rows.length*20+12}" rx="8" fill="#000" opacity=".5"/>`;
-  rows.forEach((q,i)=>{const yy=30+i*20,hd=q[1]==='';g+=`<text x="${tx+10}" y="${yy}" font-size="11.5" fill="${hd?'#fff':'var(--mute)'}" font-weight="${hd?700:400}">${q[0]}</text><text x="${tx+TW-16}" y="${yy}" font-size="11.5" text-anchor="end" fill="${q[2]||'#fff'}">${q[1]}</text>`})}
- fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`};
-const ro=new ResizeObserver(draw);ro.observe(fig);
+const feats=[
+['M20 6v28M12 14l8-8 8 8','#16c784','Señales COMPRA / VENTA','Con precio de entrada, SL y TP, y flechas de entrada y salida.'],
+['M4 30C14 27 20 12 36 9M4 34C16 33 22 22 36 19','#f5b800','EMA 50 y EMA 200','La 200 filtra la dirección; la 50 marca la tendencia corta.'],
+['M4 20h32M6 32l9-18 7 11 10-19','#16c784','BOS y CHoCH','Rupturas de estructura: verde hacia arriba, rojo hacia abajo.'],
+['M8 28l9-9 6 5 9-12','#ff4d5a','Nueva tendencia','Aviso y fondo de color cuando la estructura cambia de dirección.'],
+['M8 20h.01M20 20h.01M32 20h.01','#16c784','Seis temporalidades','5m, 15m, 30m, 1h, 4h y diario: verde alcista, rojo bajista.'],
+['M6 6h28v28H6zM6 15h28M6 24h28M20 6v28','#f5b800','Tabla de estadísticas','Hoy, semana y mes: operaciones, TP, SL, parciales y winrate.'],
+['M11 27V18a9 9 0 0 1 18 0v9l3 3H8zM17 34h6','#f5b800','Alertas','Al entrar, al cerrar por tiempo y al cambiar la tendencia.'],
+['M20 6a14 14 0 1 0 .01 0M20 12v8l6 4','#f5b800','Cierre por tiempo','Te dice cuándo salir y cuántos minutos le quedan a la operación.']];
+document.getElementById('feat').innerHTML=feats.map(f=>`<div><svg viewBox="0 0 40 40"><path d="${f[0]}" stroke="${f[1]}" stroke-width="${f[0].includes('.01')?9:3}" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${f[2]}</b><span>${f[3]}</span></div>`).join('');
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const gs=()=>{let u=0;for(let i=0;i<6;i++)u+=rnd();return u-3};
+const C=[],T=[];let drift=0,reg=0,trade=null;const st={ops:0,tp:0,sl:0,ti:0};
+const open0=4150;
+function add(){if(--reg<=0){drift=(rnd()-.5)*1.1;reg=18+(rnd()*40|0)}const o=C.length?C[C.length-1].c:open0;C.push({o,c:o,h:o,l:o})}
+function tick(){const c=C[C.length-1],v=c.c+drift*.3+gs()*.95;c.c=v;if(v>c.h)c.h=v;if(v<c.l)c.l=v;
+ if(trade&&!trade.x){const L=trade.d>0;if(L?c.h>=trade.tp:c.l<=trade.tp)close('tp',trade.tp);else if(L?c.l<=trade.sl:c.h>=trade.sl)close('sl',trade.sl)}}
+function close(k,p){trade.x=C.length-1;trade.xp=p;trade.k=k;st[k]++;bump(k==='tp'?'sTp':k==='sl'?'sSl':'sTi');
+ toast(k==='tp'?'✓ Objetivo alcanzado':k==='sl'?'Stop tocado':'⏱ Cierre por tiempo',k==='tp'?'#16c784':k==='sl'?'#ff4d5a':'#f5b800');trade=null;paint()}
+function fin(){const i=C.length-1,c=C[i],p=C[i-1]||c;
+ c.ef=i?p.ef+(c.c-p.ef)*2/21:c.c;c.es=i?p.es+(c.c-p.es)*2/81:c.c;
+ const tr=i?Math.max(c.h-c.l,Math.abs(c.h-p.c),Math.abs(c.l-p.c)):1.5;c.atr=i?p.atr+(tr-p.atr)/14:tr;
+ let hh=-1e9,ll=1e9;for(let j=Math.max(0,i-13);j<=i;j++){hh=Math.max(hh,C[j].h);ll=Math.min(ll,C[j].l)}
+ c.raw=hh>ll?100*(c.c-ll)/(hh-ll):50;let s=0,n=0;for(let j=Math.max(0,i-2);j<=i;j++){s+=C[j].raw;n++}c.k=s/n;
+ if(trade&&i-trade.e>=18)close('ti',c.c);
+ if(!trade&&i>90){let d=0;if(c.c>c.es&&p.k<20&&c.k>=20)d=1;else if(c.c<c.es&&p.k>80&&c.k<=80)d=-1;
+  if(d){const r=1.5*c.atr;trade={d,e:i,ep:c.c,sl:c.c-d*r,tp:c.c+d*1.5*r};T.push(trade);st.ops++;bump('sOps');
+   toast((d>0?'▲ COMPRA ':'▼ VENTA ')+c.c.toFixed(2),d>0?'#16c784':'#ff4d5a');paint()}}}
+function step(){add();for(let k=0;k<7;k++)tick();fin()}
+let quiet=true;for(let i=0;i<320;i++)step();
+add();
+
+const $=id=>document.getElementById(id);
+function bump(id){if(quiet)return;const e=$(id);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');setTimeout(()=>e.classList.remove('bump'),260)}
+let tt;function toast(t,c){if(quiet)return;const e=$('toast');e.textContent=t;e.style.background=c;e.style.color=c==='#f5b800'?'#2a1d00':'#fff';e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2200)}
+function paint(){if(quiet)return;$('sOps').textContent=st.ops;$('sTp').textContent=st.tp;$('sSl').textContent=st.sl;$('sTi').textContent=st.ti;
+ $('sWr').textContent=st.tp+st.sl?Math.round(100*st.tp/(st.tp+st.sl))+'%':'—'}
+
+const tfs=[['5m',6],['15m',14],['30m',26],['1h',48],['4h',120],['D',260]];
+quiet=false;paint();
+$('dots').innerHTML=tfs.map(t=>`<div><i></i>${t[0]}</div>`).join('');
+function dots(){const n=C.length-1,last=C[n].c;let up=0;
+ [...$('dots').children].forEach((d,j)=>{const a=last>C[Math.max(0,n-tfs[j][1])].c;if(a)up++;const col=a?'#16c784':'#ff4d5a';d.firstChild.style.background=col;d.firstChild.style.boxShadow='0 0 10px '+col});
+ const tr=$('trend');tr.textContent=up>=4?'▲ Tendencia alcista':up<=2?'▼ Tendencia bajista':'◆ Mixta';tr.style.color=up>=4?'#16c784':up<=2?'#ff4d5a':'#f5b800'}
+
+const cv=$('cv'),ctx=cv.getContext('2d'),box=$('chart');let W=0,H=0,lo=0,hi=1;
+function size(){const d=devicePixelRatio||1;W=box.clientWidth;H=box.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);draw(1)}
+function draw(snap){const RA=64,TOP=16,BOT=22,cw=W-RA,bw=W<520?7:9,N=Math.floor(cw/bw)-2,i0=Math.max(0,C.length-N),V=C.slice(i0);
+ let a=1e9,b=-1e9;V.forEach(c=>{a=Math.min(a,c.l,c.es??c.l);b=Math.max(b,c.h,c.es??c.h)});if(trade){a=Math.min(a,trade.sl,trade.tp);b=Math.max(b,trade.sl,trade.tp)}
+ const m=(b-a)*.08;a-=m;b+=m;if(snap){lo=a;hi=b}else{lo+=(a-lo)*.08;hi+=(b-hi)*.08}
+ const y=v=>TOP+(hi-v)/(hi-lo)*(H-TOP-BOT),x=i=>(i-i0)*bw+bw/2+4;
+ ctx.clearRect(0,0,W,H);ctx.font='12px "JetBrains Mono",monospace';ctx.textBaseline='middle';
+ const stepv=[1,2,5,10,20,25,50].find(s=>(hi-lo)/s<=6)||100;
+ for(let v=Math.ceil(lo/stepv)*stepv;v<hi;v+=stepv){const yy=Math.round(y(v))+.5;ctx.strokeStyle='#161c27';ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(cw,yy);ctx.stroke();ctx.fillStyle='#5f6a7d';ctx.fillText(v.toFixed(0),cw+10,yy)}
+ T.forEach(t=>{const xe=t.x??C.length-1;if(xe<i0)return;const x1=x(Math.max(t.e,i0))-bw/2,x2=x(xe)+bw/2;
+  ctx.fillStyle='rgba(22,199,132,.16)';ctx.fillRect(x1,Math.min(y(t.ep),y(t.tp)),x2-x1,Math.abs(y(t.tp)-y(t.ep)));
+  ctx.fillStyle='rgba(255,77,90,.16)';ctx.fillRect(x1,Math.min(y(t.ep),y(t.sl)),x2-x1,Math.abs(y(t.sl)-y(t.ep)));
+  ctx.strokeStyle='rgba(255,255,255,.35)';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x1,y(t.ep));ctx.lineTo(x2,y(t.ep));ctx.stroke();ctx.setLineDash([])});
+ const line=(k,col,w)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();V.forEach((c,j)=>{if(c[k]==null)return;const X=x(i0+j),Y=y(c[k]);j?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();ctx.lineWidth=1};
+ line('es','rgba(255,255,255,.55)',2);line('ef','#f5b800',1.6);
+ V.forEach((c,j)=>{const X=x(i0+j),up=c.c>=c.o,col=up?'#16c784':'#ff4d5a';ctx.strokeStyle=col;ctx.fillStyle=col;
+  ctx.beginPath();ctx.moveTo(Math.round(X)+.5,y(c.h));ctx.lineTo(Math.round(X)+.5,y(c.l));ctx.stroke();
+  const t=Math.min(y(c.o),y(c.c));ctx.fillRect(X-bw*.34,t,bw*.68,Math.max(1.5,Math.abs(y(c.o)-y(c.c))))});
+ ctx.font='700 11px "Red Hat Text",sans-serif';
+ T.forEach(t=>{if(t.e<i0)return;const X=x(t.e),L=t.d>0,col=L?'#16c784':'#ff4d5a',txt=(L?'COMPRA ':'VENTA ')+t.ep.toFixed(2),w=ctx.measureText(txt).width+14;
+  const c=C[t.e],Y=L?y(c.l)+26:y(c.h)-26;ctx.fillStyle='#fff';ctx.beginPath();L?(ctx.moveTo(X,y(c.l)+5),ctx.lineTo(X-5,y(c.l)+13),ctx.lineTo(X+5,y(c.l)+13)):(ctx.moveTo(X,y(c.h)-5),ctx.lineTo(X-5,y(c.h)-13),ctx.lineTo(X+5,y(c.h)-13));ctx.fill();
+  const bx=Math.max(2,Math.min(X-w/2,cw-w-2));ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(bx,Y-10,w,20,6);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(txt,bx+7,Y+.5);
+  if(t.x!=null&&t.x>=i0){const r=t.k==='tp'?'TP ✓':t.k==='sl'?'SL':'⏱',rc=t.k==='tp'?'#16c784':t.k==='sl'?'#ff4d5a':'#f5b800';ctx.fillStyle=rc;ctx.fillText(r,Math.min(x(t.x)+8,cw-30),y(t.xp))}});
+ const c=C[C.length-1],py=y(c.c),col=c.c>=c.o?'#16c784':'#ff4d5a';
+ ctx.strokeStyle=col;ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(0,py);ctx.lineTo(cw,py);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(cw+2,py-11,RA-4,22,5);ctx.fill();ctx.fillStyle='#fff';ctx.font='700 12px "JetBrains Mono",monospace';ctx.fillText(c.c.toFixed(2),cw+7,py+.5);
+ const lx=x(C.length-1);ctx.fillStyle=col;ctx.globalAlpha=.25+.25*Math.sin(Date.now()/180);ctx.beginPath();ctx.arc(lx,py,7,0,7);ctx.fill();ctx.globalAlpha=1;
+ const ch=(c.c-open0)/open0*100;$('px').textContent=c.c.toFixed(2);$('px').style.color=col;$('ch').textContent=(ch>=0?'+':'')+ch.toFixed(2)+'%';$('ch').style.color=ch>=0?'#16c784':'#ff4d5a'}
+new ResizeObserver(size).observe(box);dots();
+const tape=[['XAUUSD','señal de COMPRA confirmada'],['Tendencia','5m · 15m · 1h alcistas'],['Objetivo','1.5 R por operación'],['Cierre','automático a 1 h 30'],['Tabla','winrate de hoy, semana y mes'],['Alertas','al entrar y al cambiar la tendencia']];
+const th=tape.map(t=>`<span><b>${t[0]}</b> · ${t[1]}</span>`).join('');$('tape').innerHTML=th+th;
+if(!RM){let n=0,last=0;const loop=t=>{if(t-last>110){last=t;tick();if(++n%7===0){fin();add();dots()}}draw(0);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 }
 </script>
 
