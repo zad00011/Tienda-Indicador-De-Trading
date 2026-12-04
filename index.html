@@ -128,7 +128,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .float{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.9);animation:bob 3s ease-in-out infinite}
 .float svg{width:32px;height:32px}
 @keyframes bob{50%{transform:translateY(-6px)}}
-@media(max-width:600px){.stats b.dep{font-size:9.5px!important;padding:8px 0 4px!important}.stats b{font-size:18px}.stats span{font-size:11px}.stats div{padding:10px 4px}.facts b{font-size:24px}.tf{display:none}}
+@media(max-width:600px){.stats b{font-size:18px}.stats span{font-size:11px}.stats div{padding:10px 4px}.facts b{font-size:24px}.tf{display:none}}
 
 /* brillo: los colores principales resaltan sobre el negro */
 .gold{filter:drop-shadow(0 0 18px rgba(255,196,0,.45))}
@@ -220,6 +220,24 @@ h2 em{font-style:normal;color:var(--gold2);text-shadow:0 0 24px rgba(255,196,0,.
 .plan small{display:block;text-align:center;color:var(--mute);margin-top:12px;font-size:13px}
 .hp{margin-top:16px;color:var(--mute);font-size:15px}
 .hp b{color:var(--gold2);text-shadow:0 0 14px rgba(255,196,0,.6);font-size:18px}
+
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.plan{border:2px solid transparent!important;background:linear-gradient(160deg,#1a160b,#0b0a08 60%) padding-box,conic-gradient(from var(--a),#ffc400,#fff4c2,#c98f00,#3a2c00,#ffc400 70%,#fff4c2,#ffc400) border-box!important;animation:spin 6s linear infinite;isolation:isolate}
+.plan::after{content:"";position:absolute;inset:-30px;z-index:-1;border-radius:50px;background:radial-gradient(closest-side,rgba(255,196,0,.35),transparent);animation:breathe 4s ease-in-out infinite}
+@keyframes spin{to{--a:360deg}}
+@keyframes breathe{50%{opacity:.45;transform:scale(.96)}}
+.amt{gap:14px;margin:14px 0 8px;align-items:flex-end}
+.amt b{font-size:clamp(120px,15vw,200px)!important;line-height:.85!important;background:linear-gradient(100deg,#c98f00 0,#ffd84a 30%,#fff7d6 45%,#ffd84a 60%,#c98f00 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 28px rgba(255,196,0,.55));animation:shine 3.5s linear infinite}
+.amt .cur{display:flex;flex-direction:column;gap:2px;padding-bottom:14px}
+.amt .cur i{font:900 clamp(28px,3vw,40px)/1 "Red Hat Display",sans-serif;font-style:normal;color:var(--gold2);text-shadow:0 0 18px rgba(255,196,0,.6)}
+.amt .cur em{font:700 20px "Red Hat Text",sans-serif;font-style:normal;color:var(--ink)}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffe27a;box-shadow:0 0 12px 3px rgba(255,210,80,.8);opacity:0;animation:spark 4s ease-in-out infinite;pointer-events:none}
+@keyframes spark{0%{opacity:0;transform:translateY(10px) scale(.4)}30%{opacity:1}100%{opacity:0;transform:translateY(-60px) scale(1)}}
+.plan .btn.wa{font-size:18px;min-height:58px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 1px rgba(37,211,102,.8),0 0 46px rgba(37,211,102,.8)}}
+.hp{display:inline-flex!important;align-items:center;gap:10px;margin-top:18px!important;padding:10px 20px;border-radius:999px;border:1.5px solid transparent;background:linear-gradient(#141108,#141108) padding-box,conic-gradient(from var(--a),#ffc400,#fff4c2,#c98f00,#ffc400) border-box;animation:spin 5s linear infinite;color:var(--ink)!important;font-weight:600}
+.hp b{font:900 30px/1 "Red Hat Display",sans-serif!important;background:linear-gradient(100deg,#c98f00,#fff4c2 45%,#c98f00);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.5s linear infinite;filter:drop-shadow(0 0 12px rgba(255,196,0,.6))}
+.price h2{font-size:clamp(44px,5.5vw,72px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -237,7 +255,7 @@ h2 em{font-style:normal;color:var(--gold2);text-shadow:0 0 24px rgba(255,196,0,.
     <h1>El oro, con <span class="gold">señales claras</span> y su propio marcador</h1>
     <p class="lead">Marca cada COMPRA y VENTA en el oro con su stop y su objetivo, lee la tendencia en seis temporalidades y lleva la cuenta de tu día, tu semana y tu mes.</p>
     <div class="btns"><a class="btn wa wa-link" href="#"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Solicitar acceso</a><a class="btn" href="#como">Ver cómo funciona</a></div>
-    <p class="hp">Plan mensual: <b>20 USD / mes</b></p>
+    <a class="hp" href="#precio">Solo <b>20 USD</b> al mes</a>
     <div class="facts"><div><b>5 min</b><span>temporalidad</span></div><div><b>1.5 R</b><span>objetivo</span></div><div><b>1 h 30</b><span>cierre por tiempo</span></div></div>
   </div>
   <div>
@@ -252,7 +270,7 @@ h2 em{font-style:normal;color:var(--gold2);text-shadow:0 0 24px rgba(255,196,0,.
         <div><b id="sTp" style="color:var(--up)">0</b><span>Ganadas TP</span></div>
         <div><b id="sSl" style="color:var(--dn)">0</b><span>Perdidas SL</span></div>
         <div><b id="sTi">0</b><span>Parciales</span></div>
-        <div><b id="sWr" style="color:var(--gold2);font:600 11px/1.2 'Red Hat Text',sans-serif;text-shadow:none;white-space:nowrap;padding:9px 0 6px" class="dep">depende de ti</b><span>Winrate</span></div>
+        <div><b id="sWr" style="color:var(--gold2)">Win</b><span>&nbsp;</span></div>
       </div>
       <div class="tfoot"><div class="dots" id="dots"></div><span class="trend" id="trend">—</span></div>
     </div>
@@ -378,8 +396,8 @@ h2 em{font-style:normal;color:var(--gold2);text-shadow:0 0 24px rgba(255,196,0,.
     <p style="color:#9aa3b5;font-size:18px;margin:16px 0 0;max-width:32em">Un solo plan mensual con todo incluido. Sin permanencia: si un mes no lo quieres, simplemente no lo renuevas.</p>
   </div>
   <div class="plan">
-    <span class="tag2">Plan mensual</span>
-    <div class="amt"><b>20</b><span>USD / mes</span></div>
+    <span class="tag2">Plan mensual</span><i class="spark" style="left:12%;top:70%;animation-delay:0s"></i><i class="spark" style="left:82%;top:30%;animation-delay:1.1s"></i><i class="spark" style="left:60%;top:85%;animation-delay:2.2s"></i><i class="spark" style="left:30%;top:20%;animation-delay:3s"></i><i class="spark" style="left:92%;top:75%;animation-delay:1.7s"></i>
+    <div class="amt"><b id="amt">20</b><span class="cur"><i>USD</i><em>/ mes</em></span></div>
     <p class="per">Acceso completo al indicador en tu cuenta de TradingView.</p>
     <ul>
       <li>Señales de COMPRA y VENTA con SL y TP</li>
@@ -390,7 +408,7 @@ h2 em{font-style:normal;color:var(--gold2);text-shadow:0 0 24px rgba(255,196,0,.
       <li>Actualizaciones mientras tengas el plan activo</li>
       <li>Soporte por WhatsApp</li>
     </ul>
-    <a class="btn wa wa-link" href="#"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Quiero mi acceso · 20 USD</a>
+    <a class="btn wa wa-link" href="#"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Quiero mi acceso</a>
     <small>Pago y activación por WhatsApp. Se renueva cada mes.</small>
   </div>
 </div></section>
@@ -500,7 +518,7 @@ tiempo:glow+Array.from({length:18},(_,i)=>`<rect x="${12+i*10}" y="70" width="7"
 bos:glow+'<path d="M10 96L40 60 62 80 98 34 120 62 140 48 160 84 190 100" stroke="#cfd5df" stroke-width="2.2" fill="none"/><line x1="98" x2="190" y1="34" y2="34" stroke="'+U+'" stroke-dasharray="4 3" filter="url(#gw)"/><text x="150" y="28" fill="'+U+'" font-size="11" font-weight="700">BOS</text><line x1="120" x2="175" y1="62" y2="62" stroke="'+D+'" stroke-dasharray="4 3" filter="url(#gw)"/><text x="132" y="76" fill="'+D+'" font-size="11" font-weight="700">CHoCH</text>',
 cambio:glow+'<rect x="0" y="0" width="100" height="120" fill="'+D+'" opacity=".1"/><rect x="100" y="0" width="100" height="120" fill="'+U+'" opacity=".12"/><path d="M10 30L40 50 60 44 90 86 110 70 130 78 160 40 190 24" stroke="#cfd5df" stroke-width="2.2" fill="none"/><rect x="92" y="94" width="104" height="18" rx="6" fill="'+U+'" filter="url(#gw)"/><text x="144" y="106.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="700">▲ NUEVA TENDENCIA</text>',
 puntos:glow+['5m','15m','30m','1h','4h','D'].map((t,i)=>`<circle cx="${25+i*30}" cy="54" r="9" fill="${i===4?D:U}" filter="url(#gw)"/><text x="${25+i*30}" y="82" text-anchor="middle" fill="${M}" font-size="11">${t}</text>`).join('')+'<text x="100" y="108" text-anchor="middle" fill="'+U+'" font-size="12" font-weight="700">5 de 6 alcistas</text>',
-tabla:glow+[['HOY',''],['Operaciones','5'],['TP / SL','2 / 1'],['Parciales','2'],['Winrate','depende de ti']].map((r,i)=>`<text x="30" y="${28+i*20}" fill="${r[1]?'#9aa3b2':'#fff'}" font-size="12" font-weight="${r[1]?400:700}">${r[0]}</text><text x="170" y="${28+i*20}" text-anchor="end" fill="${i===4?G:'#fff'}" font-size="${i===4?9:12}" font-weight="700">${r[1]}</text>`).join(''),
+tabla:glow+[['HOY',''],['Operaciones','5'],['TP / SL','2 / 1'],['Parciales','2'],['Win','']].map((r,i)=>`<text x="30" y="${28+i*20}" fill="${r[1]?'#9aa3b2':'#fff'}" font-size="12" font-weight="${r[1]?400:700}">${r[0]}</text><text x="170" y="${28+i*20}" text-anchor="end" fill="${i===4?G:'#fff'}" font-size="${i===4?9:12}" font-weight="700">${r[1]}</text>`).join(''),
 alerta:glow+'<rect x="56" y="8" width="88" height="104" rx="12" fill="#1a1f2b" stroke="#2e3646"/><rect x="62" y="34" width="76" height="34" rx="6" fill="'+G+'" filter="url(#gw)"/><text x="100" y="48" text-anchor="middle" fill="#221700" font-size="8" font-weight="700">XAUUSD COMPRA</text><text x="100" y="60" text-anchor="middle" fill="#221700" font-size="8">SL · TP</text>'};
 const xps=[
 ['señal','Señal de entrada','COMPRA y VENTA con su SL y TP','Cuando se cumplen las reglas, al cierre de la vela aparece una etiqueta con el <b>precio de entrada</b>, el <b>stop (SL)</b> y el <b>objetivo (TP)</b>, más una flecha blanca en la vela. Al cerrar la operación aparece otra flecha y el resultado.','Úsala como tu plan: entra con esos tres precios, sin cambiarlos.'],
@@ -521,6 +539,9 @@ const ses=[['Asia',23,8,'#3a3a44'],['Londres',7,16,G],['Nueva York',12,21,G],['M
 const seg=(a,b,col)=>{a=toL(a);b=toL(b);const parts=b>a?[[a,b]]:[[a,24],[0,b]];return parts.map(q=>`<i style="left:${q[0]/24*100}%;width:${(q[1]-q[0])/24*100}%;background:${col};box-shadow:0 0 14px ${col==='#3a3a44'?'transparent':col}"></i>`).join('')};
 const nowH=new Date().getHours()+new Date().getMinutes()/60;
 $('trk').innerHTML=ses.map(z=>`<span>${z[0]}</span><div class="bar">${seg(z[1],z[2],z[3])}<b class="now" style="left:${nowH/24*100}%"></b></div>`).join('')+'<span></span><div class="hrs">'+[0,3,6,9,12,15,18,21,24].map(h=>`<b style="left:${h/24*100}%">${h}h</b>`).join('')+'</div>';
+
+const amt=$('amt');
+if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.disconnect();const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1300),v=Math.round(20*(1-Math.pow(1-k,3)));amt.textContent=v;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})},{threshold:.5});io.observe(amt)}
 new ResizeObserver(size).observe(box);dots();
 const tape=[['XAUUSD','señal de COMPRA confirmada'],['Tendencia','5m · 15m · 1h alcistas'],['Objetivo','1.5 R por operación'],['Cierre','automático a 1 h 30'],['Tabla','winrate de hoy, semana y mes'],['Alertas','al entrar y al cambiar la tendencia']];
 const th=tape.map(t=>`<span><b>${t[0]}</b> · ${t[1]}</span>`).join('');$('tape').innerHTML=th+th;
